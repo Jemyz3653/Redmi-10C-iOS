@@ -12,4 +12,4 @@ The underlying port builds on work by the HackiOS team, dipa-studio (`ios-sweet`
 
 ## iOS 6.1
 
-iOS 6.1 has no verified boot on this device. The first experiment checks whether the existing boot path can enter a 32-bit operating-system kernel mode. [The probe](probe/README.md) runs its own small test program from RAM and reports the result on the display. Its build has been checked offline and the handset test is pending.
+iOS 6.1 has no verified boot on this device. The first experiment checks whether the existing boot path can enter a 32-bit operating-system kernel mode. [The probe](probe/README.md) runs its own small test program from RAM and reports the result on the display. On 2026-12-31, the Redmi accepted the probe via Fastboot. The diagnostic result is awaiting visual confirmation.

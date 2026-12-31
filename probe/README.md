@@ -26,7 +26,7 @@ fastboot boot build/rain-el1-probe.img
 | Amber | The AArch64 stub reached the transition. AArch32 execution is unconfirmed. |
 | No strip | Inconclusive. The image may not have started or the splash may be inactive. |
 
-The image build is verified offline. Real-device results are pending.
+On 2026-12-31, the unlocked Redmi reported product `rain` in bootloader Fastboot. Fastboot returned `OKAY` for both sending and booting the 8 KiB v0.1.0 image. After handoff, the device was absent from both Fastboot and ADB. This confirms acceptance of the image. Visual confirmation of the diagnostic result is pending.
 
 - [Linux arm64 image entry format](https://docs.kernel.org/arch/arm64/booting.html)
 - [Android boot image version 4](https://source.android.com/docs/core/architecture/bootloader/boot-image-header)
