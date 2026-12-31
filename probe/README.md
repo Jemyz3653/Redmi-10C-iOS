@@ -17,7 +17,24 @@ fastboot getvar product
 fastboot boot build/rain-el1-probe.img
 ```
 
-| Strip at the top of the display | Result |
+## Display in v0.2.0
+
+| Strip | Color | Result |
+| --- | --- | --- |
+| Top | Blue | AArch64 entry at EL1. |
+| Top | White | AArch64 entry at EL2. |
+| Top | Purple | Entry at another exception level. |
+| Bottom | Cyan | The CPU advertises support for AArch32 at EL1. Entry at EL1 only allowed reading that feature. |
+| Bottom | Green | The AArch32 payload actually executed in Supervisor mode. |
+| Bottom | Red | The CPU advertises AArch64 only at EL1. |
+| Bottom | Amber | The feature read or the EL2-to-EL1 test did not complete. |
+| Bottom | Purple | An unknown feature value or a payload address above 4 GiB. |
+
+## Device log
+
+On 2026-12-31, the unlocked Redmi reported product `rain` in bootloader Fastboot. Fastboot returned `OKAY` for sending and booting the 8 KiB v0.1.0 image. The device owner saw a blue strip, which confirms the v0.1.0 probe entered outside EL2. The first build drew a single strip.
+
+| Strip in v0.1.0 | Result |
 | --- | --- |
 | Green | AArch32 payload executed and verified Supervisor mode. |
 | Blue | Firmware supplied an entry level other than EL2. |
@@ -25,8 +42,6 @@ fastboot boot build/rain-el1-probe.img
 | Purple | The AArch32 payload address was above the 4 GiB execution range. |
 | Amber | The AArch64 stub reached the transition. AArch32 execution is unconfirmed. |
 | No strip | Inconclusive. The image may not have started or the splash may be inactive. |
-
-On 2026-12-31, the unlocked Redmi reported product `rain` in bootloader Fastboot. Fastboot returned `OKAY` for both sending and booting the 8 KiB v0.1.0 image. After handoff, the device was absent from both Fastboot and ADB. This confirms acceptance of the image. Visual confirmation of the diagnostic result is pending.
 
 - [Linux arm64 image entry format](https://docs.kernel.org/arch/arm64/booting.html)
 - [Android boot image version 4](https://source.android.com/docs/core/architecture/bootloader/boot-image-header)
