@@ -12,4 +12,4 @@ The underlying port builds on work by the HackiOS team, dipa-studio (`ios-sweet`
 
 ## iOS 6.1
 
-iOS 6.1 has no verified boot on this device. [The probe](probe/README.md) runs a small test program from RAM and reports the boot handoff on the display. On 2026-12-31, the first build drew a blue strip on the Redmi, confirming that the bootloader passed control to the probe outside EL2. The second build identifies the entry level and checks whether the CPU advertises support for AArch32 at EL1.
+iOS 6.1 has no verified boot on this device. On 2026-12-31, [probe v0.2.0](https://github.com/Jemyz3653/Redmi-10C-iOS/releases/tag/probe-v0.2.0) displayed blue above cyan. The bootloader entered the probe in AArch64 at EL1, and the CPU feature register reported support for AArch32 at EL1. Changing EL1's execution state requires control at a higher exception level, which this Fastboot handoff does not provide. See the [device log](probe/README.md#device-log) for the observation and its limits.

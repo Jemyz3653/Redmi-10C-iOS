@@ -32,6 +32,8 @@ fastboot boot build/rain-el1-probe.img
 
 ## Device log
 
+On 2026-12-31, bootloader Fastboot accepted and started the 8 KiB v0.2.0 image using a temporary boot. The device owner saw blue at the top and cyan underneath. The probe entered in AArch64 at EL1. Bits [7:4] of `ID_AA64PFR0_EL1` read as `0b0010`, indicating support for both AArch64 and AArch32 at EL1. This was a feature read. Execution of an AArch32 payload at EL1 on the handset remains unverified. In Armv8-A, changing the execution state of EL1 is controlled from a higher exception level.
+
 On 2026-12-31, the unlocked Redmi reported product `rain` in bootloader Fastboot. Fastboot returned `OKAY` for sending and booting the 8 KiB v0.1.0 image. The device owner saw a blue strip, which confirms the v0.1.0 probe entered outside EL2. The first build drew a single strip.
 
 | Strip in v0.1.0 | Result |
@@ -45,3 +47,5 @@ On 2026-12-31, the unlocked Redmi reported product `rain` in bootloader Fastboot
 
 - [Linux arm64 image entry format](https://docs.kernel.org/arch/arm64/booting.html)
 - [Android boot image version 4](https://source.android.com/docs/core/architecture/bootloader/boot-image-header)
+- [Arm feature register ID_AA64PFR0_EL1](https://support.arm.com/documentation/ddi0601/2026-03/AArch64-Registers/ID-AA64PFR0-EL1--AArch64-Processor-Feature-Register-0)
+- [Arm exception model and execution states](https://developer.arm.com/-/media/Arm%20Developer%20Community/PDF/Learn%20the%20Architecture/Exception%20model.pdf)
